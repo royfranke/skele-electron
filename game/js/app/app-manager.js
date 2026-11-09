@@ -80,6 +80,7 @@ export default class AppManager {
         if (this.saveManager != null && this.scene.slot != undefined) {
             this.saveManager.initializeSave();
             this.initializeNpcScheduleFromSlot();
+            this.initializeSpawnManagerFromSlot();
         }
     }
 
@@ -87,12 +88,14 @@ export default class AppManager {
         if (this.saveManager != null && this.scene.slot != undefined) {
             this.saveManager.initializeRoomSave();
             this.initializeNpcScheduleFromSlot();
+            this.initializeSpawnManagerFromSlot();
         }
     }
 
     initializeTutorialSave () {
         if (this.saveManager != null && this.scene.slot != undefined) {
             this.saveManager.initializeTutorialSave();
+            this.initializeSpawnManagerFromSlot();
         }
         
         
@@ -100,6 +103,14 @@ export default class AppManager {
 
     softSaveGameData () {
         return this.saveManager.softSaveGameData();
+    }
+
+    initializeSpawnManagerFromSlot () {
+        const spawnManager = this.scene?.manager?.spawnManager;
+        const spawnData = this.scene?.slot?.SPAWNING;
+        if (spawnData != null && typeof spawnManager?.fromSaveData === 'function') {
+            spawnManager.fromSaveData(spawnData);
+        }
     }
 
     getView () {

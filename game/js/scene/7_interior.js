@@ -373,6 +373,74 @@ export default class InteriorScene extends Phaser.Scene {
         return { scanned, changedChunks, processedEntities };
     }
 
+    async spawnItemsInChunkFiles(slot, incomingDay) {
+        const slotNumber = Number(slot);
+        const spawnManager = this.manager?.spawnManager;
+        const allPatches = spawnManager?.getPatches?.() ?? [];
+        if (allPatches.length === 0) {
+            return { ok: true, processedPatches: 0, spawnedQuantity: 0, changedChunks: 0 };
+        }
+        if (!Number.isInteger(slotNumber) || slotNumber < 0 || !Number.isInteger(incomingDay) || incomingDay < 0) {
+            return { ok: false, reason: 'invalid-save-or-day' };
+        }
+        const patches = allPatches.filter(patch => patch.lastProcessedDay === null || patch.lastProcessedDay < incomingDay);
+        if (patches.length === 0) {
+            return { ok: true, processedPatches: 0, spawnedQuantity: 0, changedChunks: 0 };
+        }
+        if (typeof window === 'undefined' || !window.api || typeof window.api.invoke !== 'function') {
+            return { ok: false, reason: 'ipc-unavailable' };
+        }
+
+        const chunkCoords = new Map();
+        for (const patch of patches) {
+            for (const tile of patch.tiles) {
+                if (tile.x >= MAP_CONFIG.width || tile.y >= MAP_CONFIG.height) {
+                    return { ok: false, reason: 'patch-tile-out-of-bounds', patchId: patch.id };
+                }
+                const chunkX = Math.floor(tile.x / CHUNK_SIZE);
+                const chunkY = Math.floor(tile.y / CHUNK_SIZE);
+                chunkCoords.set(`${chunkX}_${chunkY}`, { chunkX, chunkY });
+            }
+        }
+
+        const chunks = [];
+        for (const { chunkX, chunkY } of chunkCoords.values()) {
+            const loaded = await window.api.invoke('load-chunk', { chunkX, chunkY, slot: slotNumber });
+            if (!loaded || loaded.ok !== true || !loaded.data) {
+                console.warn(`[InteriorScene] Could not load spawn chunk ${chunkX}_${chunkY}`, loaded);
+                return { ok: false, reason: 'chunk-load-failed', chunkX, chunkY };
+            }
+            chunks.push({
+                ...loaded.data,
+                chunkX: loaded.data.chunkX ?? chunkX,
+                chunkY: loaded.data.chunkY ?? chunkY,
+            });
+        }
+
+        const result = spawnManager.processNight(chunks, incomingDay);
+        for (const chunk of result.changedChunks) {
+            const chunkData = { ...chunk };
+            delete chunkData.dirty;
+            const saved = await window.api.invoke('save-chunk', {
+                chunkX: chunk.chunkX,
+                chunkY: chunk.chunkY,
+                chunkData,
+                slot: slotNumber,
+            });
+            if (!saved || saved.ok !== true) {
+                console.error(`[InteriorScene] Could not save spawned items in chunk ${chunk.chunkX}_${chunk.chunkY}`, saved);
+                return { ok: false, reason: 'chunk-save-failed', chunkX: chunk.chunkX, chunkY: chunk.chunkY };
+            }
+        }
+
+        return {
+            ok: true,
+            processedPatches: result.processedPatches,
+            spawnedQuantity: result.spawnedQuantity,
+            changedChunks: result.changedChunks.length,
+        };
+    }
+
     async agePlantsInChunkFiles(slot, daysToAdvance = 1) {
         const slotNumber = Number(slot);
         if (!Number.isInteger(slotNumber) || slotNumber < 0) {
@@ -452,6 +520,17 @@ export default class InteriorScene extends Phaser.Scene {
             await this.garbageCollectInChunkFiles(slot, 1);
         } catch (e) {
             console.error('[InteriorScene] Garbage collection before save failed:', e);
+        }
+        try {
+            const spawnResult = await this.spawnItemsInChunkFiles(slot, data?.TIME?.DAY);
+            if (spawnResult.ok) {
+                data.SPAWNING = this.manager.spawnManager.toSaveData();
+                console.log(`[InteriorScene] Spawned ${spawnResult.spawnedQuantity} items across ${spawnResult.changedChunks} chunks`);
+            } else {
+                console.warn('[InteriorScene] Nightly item spawning was not committed:', spawnResult);
+            }
+        } catch (e) {
+            console.error('[InteriorScene] Nightly item spawning before save failed:', e);
         }
 
         if (this.verbose) console.log("I'm going to call save-data for slot "+slot);

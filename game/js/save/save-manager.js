@@ -133,6 +133,9 @@ export default class SaveManager {
         if (this.scene.manager?.npcSchedule && typeof this.scene.manager.npcSchedule.toSaveData === 'function') {
             data.NPCS = this.scene.manager.npcSchedule.toSaveData();
         }
+        if (this.scene.manager?.spawnManager && typeof this.scene.manager.spawnManager.toSaveData === 'function') {
+            data.SPAWNING = this.scene.manager.spawnManager.toSaveData();
+        }
         data.QUESTS = this.scene.manager.quest.saveQuestLog();
         return data;
     }

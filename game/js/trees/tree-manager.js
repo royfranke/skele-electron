@@ -59,8 +59,41 @@ export default class TreeManager {
             console.warn('Could not put this tree in the world from tree manager: '+slug);
             return false;
         }
-
+        this.registerTreeSpawnPatch(tree, _x, _y, options);
         return result; // return the tree instance on success
+    }
+
+    registerTreeSpawnPatch(tree, worldX, worldY, options = {}) {
+        if (options?.syncChunk === false) {
+            return null;
+        }
+
+        const spawnManager = this.scene?.manager?.spawnManager;
+        const spawnType = options?.spawnPatchType ?? 'ASH';
+        if (!spawnManager?.spawners?.[spawnType]) {
+            return null;
+        }
+
+        const tileX = Math.round(worldX);
+        const tileY = Math.round(worldY);
+        const id = `${spawnType}:${tileX}_${tileY}`;
+        const existing = spawnManager.getPatch(id);
+        if (existing != null) {
+            return existing;
+        }
+
+        const tiles = [];
+        for (let dx = -1; dx <= 1; dx++) {
+            for (let dy = -1; dy <= 1; dy++) {
+                const x = tileX + dx;
+                const y = tileY + dy;
+                if (this.isInWorldBounds(x, y) && (x != tileX || y != tileY)) {
+                    tiles.push({ x, y });
+                }
+            }
+        }
+
+        return spawnManager.createAndRegisterPatch(id, spawnType, tiles);
     }
 
     putTreeInWorld (tree, _x, _y, options = {}) {

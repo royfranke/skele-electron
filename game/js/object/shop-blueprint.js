@@ -280,6 +280,10 @@ export default class ShopBlueprint {
         if (this.prop.listing.slug == 'PIZZA') {
             this.scene.manager.objectManager.newObjectToWorld(x+7, y, 'LIT_SIGN_PIZZA');
         }
+        if (this.prop.listing.slug == 'PHARMACY') {
+            this.scene.manager.objectManager.newObjectToWorld(x, y-3, 'PHARMACY_AWNING');
+            this.scene.manager.objectManager.newObjectToWorld(x + 1, y + 1, 'TRASH_CAN_PEBBLED');
+        }
     }
 
     placeCornerStoreLeftObjects(x, y) {

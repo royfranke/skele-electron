@@ -16,6 +16,7 @@ import VehicleManager from "../vehicles/vehicle-manager.js";
 import KnowledgeManager from "../knowledge/knowledge-manager.js";
 import DialogManager from "../dialog/dialog-manager.js";
 import QuestManager from "../quest/quest-manager.js";
+import SpawnerManager from "../spawner/spawn-manager.js";
 /* global Phaser */
 /*
  * Game level manager
@@ -42,6 +43,7 @@ export default class GameManager {
         this.itemManager = new ItemManager(this.scene);
         this.plantManager = new PlantManager(this.scene);
         this.treeManager = new TreeManager(this.scene);
+        this.spawnManager = new SpawnerManager();
         this.nav = new NavigatorManager(this.scene);
         this.vehicleManager = new VehicleManager(this.scene);
         this.dataManager = new DataManager(this.scene);

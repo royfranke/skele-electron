@@ -7,6 +7,7 @@ export default class BlockBlueprint {
     constructor(scene, block) {
         this.scene = scene;
         this.block = block;
+        this.spawn = this.scene.manager.spawnManager;
         this.propertyLines = [];
         this.wallsBuilt = false;
         this.useLegacySlotBlockSave = this.scene?.exterior?.useLegacySlotBlockSave === true;
