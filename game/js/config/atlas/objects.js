@@ -13,7 +13,7 @@ const OBJECTS = {
           x:0, 
           y:0
         },
-        depth: 16,
+        depth: 14,
         sprite: {
           h:16, 
           w:32,
@@ -39,9 +39,11 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [                {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['ADDING_MACHINE-1',]},                {
               name: 'PRINTING_RECEIPT',
               transition: 'DEFAULT',
+              repeat_count: 0,
               frames: ['ADDING_MACHINE-1','ADDING_MACHINE-2','ADDING_MACHINE-3','ADDING_MACHINE-4','ADDING_MACHINE-5','ADDING_MACHINE-6',]},                           ],
 
           interactions: {
@@ -85,9 +87,11 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [                {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['ANSWERING_MACHINE-1',]},                {
               name: 'NEW_MESSAGES',
               transition: 'false',
+              repeat_count: 0,
               frames: ['ANSWERING_MACHINE-2','ANSWERING_MACHINE-2','ANSWERING_MACHINE-2','ANSWERING_MACHINE-1','ANSWERING_MACHINE-1','ANSWERING_MACHINE-2','ANSWERING_MACHINE-2','ANSWERING_MACHINE-2','ANSWERING_MACHINE-1','ANSWERING_MACHINE-1',]},],
 
           interactions: {
@@ -131,12 +135,15 @@ const OBJECTS = {
         default_state: 'HALF_FULL',        states: [                {
               name: 'FULL',
               transition: 'false',
+              repeat_count: 0,
               frames: ['ASH_TRAY-3',]},                {
               name: 'EMPTY',
               transition: 'false',
+              repeat_count: 0,
               frames: ['ASH_TRAY-1',]},                {
               name: 'HALF_FULL',
               transition: 'false',
+              repeat_count: 0,
               frames: ['ASH_TRAY-2',]},],
 
           interactions: {
@@ -180,12 +187,15 @@ const OBJECTS = {
         default_state: 'ON',        states: [                {
               name: 'OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: ['BARBER_POLE-16',]},                {
               name: 'ON',
-              transition: 'ON',
+              transition: 'false',
+              repeat_count: 0,
               frames: ['BARBER_POLE-1','BARBER_POLE-2','BARBER_POLE-3','BARBER_POLE-4','BARBER_POLE-5','BARBER_POLE-6','BARBER_POLE-7','BARBER_POLE-8','BARBER_POLE-9','BARBER_POLE-10','BARBER_POLE-11','BARBER_POLE-12','BARBER_POLE-13','BARBER_POLE-14','BARBER_POLE-15','BARBER_POLE-16',]},                {
               name: 'FLICKERING',
-              transition: 'FLICKERING',
+              transition: 'false',
+              repeat_count: -1,
               frames: ['BARBER_POLE-1','BARBER_POLE-2','BARBER_POLE-3','BARBER_POLE-4','BARBER_POLE-5','BARBER_POLE-6','BARBER_POLE-7','BARBER_POLE-8','BARBER_POLE-9','BARBER_POLE-10','BARBER_POLE-11','BARBER_POLE-12','BARBER_POLE-13','BARBER_POLE-14','BARBER_POLE-15','BARBER_POLE-16',]},],
 
           interactions: {
@@ -271,12 +281,15 @@ const OBJECTS = {
         default_state: 'FULL',        states: [                {
               name: 'FULL',
               transition: 'false',
+              repeat_count: 0,
               frames: ['BASKET_RACK-6',]},                {
               name: 'EMPTY',
               transition: 'false',
+              repeat_count: 0,
               frames: ['BASKET_RACK-1',]},                {
               name: 'HALF_FULL',
               transition: 'false',
+              repeat_count: 0,
               frames: ['BASKET_RACK-4',]},                            ],
 
           interactions: {
@@ -353,7 +366,7 @@ const OBJECTS = {
               frames: []
               },            {
               name: 'ON',
-              transition: 'ON',
+              transition: 'false',
               frames: []
               },               {
               name: 'TURNING_OFF',
@@ -553,7 +566,7 @@ const OBJECTS = {
               frames: ['LAMP_BLUE_TABLE-5', 'LAMP_BLUE_TABLE-4', ]
               },            {
               name: 'ON',
-              transition: 'ON',
+              transition: 'false',
               frames: ['LAMP_BLUE_TABLE-4',]
               },               {
               name: 'TURNING_OFF',
@@ -601,7 +614,8 @@ const OBJECTS = {
         actions: [],
         default_state: 'ON',        states: [                {
               name: 'ON',
-              transition: 'ON',
+              transition: 'false',
+              repeat_count: 0,
               frames: ['BACK_SHELF_BODEGA-1','BACK_SHELF_BODEGA-2','BACK_SHELF_BODEGA-3','BACK_SHELF_BODEGA-4',]},],
 
           interactions: {
@@ -645,15 +659,19 @@ const OBJECTS = {
         default_state: 'SWAYING',        states: [                {
               name: 'SWAYING',
               transition: 'false',
+              repeat_count: 0,
               frames: ['BEADED_CURTAIN_BODEGA-1','BEADED_CURTAIN_BODEGA-2','BEADED_CURTAIN_BODEGA-3','BEADED_CURTAIN_BODEGA-4','BEADED_CURTAIN_BODEGA-5','BEADED_CURTAIN_BODEGA-3','BEADED_CURTAIN_BODEGA-4','BEADED_CURTAIN_BODEGA-2',]},                {
               name: 'BISECTED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['BEADED_CURTAIN_BODEGA-6','BEADED_CURTAIN_BODEGA-7','BEADED_CURTAIN_BODEGA-8',]},                {
               name: 'CLOSE_BISECT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['BEADED_CURTAIN_BODEGA-7','BEADED_CURTAIN_BODEGA-8','BEADED_CURTAIN_BODEGA-9','BEADED_CURTAIN_BODEGA-7','BEADED_CURTAIN_BODEGA-6','BEADED_CURTAIN_BODEGA-5',]},                {
               name: 'STILL',
               transition: 'false',
+              repeat_count: 0,
               frames: ['BEADED_CURTAIN_BODEGA-1',]},],
 
           interactions: {
@@ -737,12 +755,15 @@ const OBJECTS = {
         default_state: 'ON',        states: [                {
               name: 'OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: ['LIT_SIGN_BONEDEGA-1',]},                {
               name: 'ON',
-              transition: 'ON',
+              transition: 'false',
+              repeat_count: 0,
               frames: ['LIT_SIGN_BONEDEGA-2',]},                {
               name: 'FLICKERING',
-              transition: 'FLICKERING',
+              transition: 'false',
+              repeat_count: -1,
               frames: ['LIT_SIGN_BONEDEGA-1','LIT_SIGN_BONEDEGA-2','LIT_SIGN_BONEDEGA-2','LIT_SIGN_BONEDEGA-1','LIT_SIGN_BONEDEGA-2',]},],
 
           interactions: {
@@ -3079,9 +3100,11 @@ const OBJECTS = {
         default_state: 'COIN_LOCKED',        states: [                {
               name: 'COIN_LOCKED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['SPECIAL_NEWS_BOX_-1',]},                {
               name: 'COIN_DISPENSING',
               transition: 'COIN_LOCKED',
+              repeat_count: 0,
               frames: ['SPECIAL_NEWS_BOX_-2','SPECIAL_NEWS_BOX_-3','SPECIAL_NEWS_BOX_-4','SPECIAL_NEWS_BOX_-5','SPECIAL_NEWS_BOX_-6',]},                           ],
 
           interactions: {
@@ -3200,10 +3223,12 @@ const OBJECTS = {
           }],
         default_state: 'CLOSED',        states: [                {
               name: 'DRYER_ON',
-              transition: 'DRYER_ON',
+              transition: 'false',
+              repeat_count: -1,
               frames: ['LAUNDRY_COMMERCIAL_DRYER-1','LAUNDRY_COMMERCIAL_DRYER-2','LAUNDRY_COMMERCIAL_DRYER-3','LAUNDRY_COMMERCIAL_DRYER-4','LAUNDRY_COMMERCIAL_DRYER-5','LAUNDRY_COMMERCIAL_DRYER-6','LAUNDRY_COMMERCIAL_DRYER-7','LAUNDRY_COMMERCIAL_DRYER-8',]},                {
               name: 'DRYER_OFF',
               transition: 'CLOSED',
+              repeat_count: 0,
               frames: []},            {
               name: 'CLOSED',
               transition: 'false',
@@ -3272,6 +3297,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [                {
               name: 'SHELL',
               transition: 'false',
+              repeat_count: 0,
               frames: ['COMMERCIAL_FREEZER-1',]},            {
               name: 'CLOSED',
               transition: 'false',
@@ -3453,6 +3479,7 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [                {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['COUNTER_BELL-1',]},                           {
               name: 'RINGING',
               transition: 'DEFAULT',
@@ -4102,21 +4129,27 @@ const OBJECTS = {
         default_state: 'HARVESTABLE',        states: [                {
               name: 'HARVESTED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['CREEK_SEDGE-5',]},                {
               name: 'HARVEST',
               transition: 'HARVESTED',
+              repeat_count: 0,
               frames: ['CREEK_SEDGE-4','CREEK_SEDGE-5',]},                {
               name: 'HARVESTABLE',
               transition: 'false',
+              repeat_count: 0,
               frames: ['CREEK_SEDGE-1','CREEK_SEDGE-2','CREEK_SEDGE-3','CREEK_SEDGE-4',]},                {
               name: 'FLOWERING',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                {
               name: 'UNREADY_HARVEST',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                {
               name: 'FRUITING',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                            ],
 
           interactions: {
@@ -4206,9 +4239,11 @@ const OBJECTS = {
         default_state: 'NO_DRAWER',        states: [                {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                {
               name: 'NO_DRAWER',
               transition: 'false',
+              repeat_count: 0,
               frames: ['WOOD_SIDE_TABLE_NO_DRAWER-1',]},            {
               name: 'CLOSED',
               transition: 'false',
@@ -5070,7 +5105,7 @@ const OBJECTS = {
           x:0, 
           y:2
         },
-        depth: 0,
+        depth: -6,
         sprite: {
           h:56, 
           w:32,
@@ -5130,7 +5165,7 @@ const OBJECTS = {
           x:0, 
           y:2
         },
-        depth: 0,
+        depth: -6,
         sprite: {
           h:56, 
           w:32,
@@ -5190,7 +5225,7 @@ const OBJECTS = {
           x:0, 
           y:2
         },
-        depth: 0,
+        depth: -6,
         sprite: {
           h:56, 
           w:32,
@@ -5925,7 +5960,7 @@ const OBJECTS = {
               frames: ['FLOOR_LAMP_1-2', 'FLOOR_LAMP_1-1', ]
               },            {
               name: 'ON',
-              transition: 'ON',
+              transition: 'false',
               frames: ['FLOOR_LAMP_1-1',]
               },               {
               name: 'TURNING_OFF',
@@ -6038,7 +6073,7 @@ const OBJECTS = {
           y:0
         },
         size: {
-          h:16, 
+          h:19, 
           w:24
         },
         offset: {
@@ -6613,12 +6648,15 @@ const OBJECTS = {
         default_state: 'COIN_LOCKED',        states: [                {
               name: 'COIN_LOCKED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['GUMBALL_MACHINE-1',]},                {
               name: 'COIN_DISPENSING',
               transition: 'COIN_LOCKED',
+              repeat_count: 0,
               frames: ['GUMBALL_MACHINE-1','GUMBALL_MACHINE-2','GUMBALL_MACHINE-1','GUMBALL_MACHINE-2','GUMBALL_MACHINE-3','GUMBALL_MACHINE-3',]},                {
               name: 'COIN_RETRACTING',
               transition: 'COIN_LOCKED',
+              repeat_count: 0,
               frames: ['GUMBALL_MACHINE-1',]},                           ],
 
           interactions: {
@@ -7230,6 +7268,7 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [                {
               name: 'ON_PHONE',
               transition: 'false',
+              repeat_count: 0,
               frames: ['HOME_PHONE_WALL_MOUNTED-1',]},            {
               name: 'RINGING',
               transition: 'DEFAULT',
@@ -7876,7 +7915,7 @@ const OBJECTS = {
               frames: ['KITCHEN_SINK-1', 'KITCHEN_SINK-2', 'KITCHEN_SINK-3', 'KITCHEN_SINK-4', ]
               },            {
               name: 'ON',
-              transition: 'ON',
+              transition: 'false',
               frames: ['KITCHEN_SINK-2','KITCHEN_SINK-3','KITCHEN_SINK-4',]
               },               {
               name: 'TURNING_OFF',
@@ -8085,12 +8124,15 @@ const OBJECTS = {
         default_state: 'ON',        states: [                {
               name: 'OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: ['NEON_KEY-1',]},                {
               name: 'ON',
-              transition: 'ON',
+              transition: 'false',
+              repeat_count: 0,
               frames: ['NEON_KEY-2','NEON_KEY-2','NEON_KEY-2','NEON_KEY-2','NEON_KEY-3','NEON_KEY-3','NEON_KEY-3','NEON_KEY-4','NEON_KEY-4','NEON_KEY-4','NEON_KEY-5','NEON_KEY-5','NEON_KEY-5','NEON_KEY-6','NEON_KEY-6','NEON_KEY-6',]},                {
               name: 'FLICKERING',
-              transition: 'FLICKERING',
+              transition: 'false',
+              repeat_count: -1,
               frames: ['NEON_KEY-2','NEON_KEY-2','NEON_KEY-1','NEON_KEY-2','NEON_KEY-3','NEON_KEY-3','NEON_KEY-1','NEON_KEY-1','NEON_KEY-4','NEON_KEY-4','NEON_KEY-5','NEON_KEY-5','NEON_KEY-5','NEON_KEY-6','NEON_KEY-1','NEON_KEY-6',]},],
 
           interactions: {
@@ -8150,7 +8192,7 @@ const OBJECTS = {
           x:0, 
           y:1
         },
-        depth: 0,
+        depth: -2,
         sprite: {
           h:32, 
           w:16,
@@ -8180,9 +8222,11 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [                {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                {
               name: 'LOOKING_INSIDE',
               transition: 'OPEN',
+              repeat_count: 0,
               frames: ['MAILBOX_SHINY-5',]},            {
               name: 'CLOSED',
               transition: 'false',
@@ -8219,7 +8263,7 @@ const OBJECTS = {
           x:0, 
           y:1
         },
-        depth: 0,
+        depth: -2,
         sprite: {
           h:32, 
           w:16,
@@ -8249,9 +8293,11 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [                {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                {
               name: 'LOOKING_INSIDE',
               transition: 'OPEN',
+              repeat_count: 0,
               frames: ['MAILBOX_SLEEK-5',]},            {
               name: 'CLOSED',
               transition: 'false',
@@ -8288,7 +8334,7 @@ const OBJECTS = {
           x:0, 
           y:1
         },
-        depth: 0,
+        depth: -2,
         sprite: {
           h:32, 
           w:16,
@@ -8318,9 +8364,11 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [                {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                {
               name: 'LOOKING_INSIDE',
               transition: 'OPEN',
+              repeat_count: 0,
               frames: ['MAILBOX_WEATHERED-5',]},            {
               name: 'CLOSED',
               transition: 'false',
@@ -8431,7 +8479,7 @@ const OBJECTS = {
           x:0, 
           y:6
         },
-        depth: 0,
+        depth: -2,
         sprite: {
           h:112, 
           w:16,
@@ -8612,12 +8660,15 @@ const OBJECTS = {
         default_state: 'FLICKERING',        states: [                {
               name: 'OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: ['NEON_LOTTO_SIGN-2',]},                {
               name: 'ON',
-              transition: 'ON',
+              transition: 'false',
+              repeat_count: 0,
               frames: ['NEON_LOTTO_SIGN-1',]},                {
               name: 'FLICKERING',
-              transition: 'FLICKERING',
+              transition: 'false',
+              repeat_count: -1,
               frames: ['NEON_LOTTO_SIGN-1','NEON_LOTTO_SIGN-1','NEON_LOTTO_SIGN-2','NEON_LOTTO_SIGN-1','NEON_LOTTO_SIGN-1','NEON_LOTTO_SIGN-1','NEON_LOTTO_SIGN-2',]},],
 
           interactions: {
@@ -8661,12 +8712,15 @@ const OBJECTS = {
         default_state: 'ON',        states: [                {
               name: 'OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: ['NEON_OPEN_SIGN-2',]},                {
               name: 'ON',
-              transition: 'ON',
+              transition: 'false',
+              repeat_count: 0,
               frames: ['NEON_OPEN_SIGN-1',]},                {
               name: 'FLICKERING',
-              transition: 'FLICKERING',
+              transition: 'false',
+              repeat_count: -1,
               frames: ['NEON_OPEN_SIGN-1','NEON_OPEN_SIGN-1','NEON_OPEN_SIGN-1','NEON_OPEN_SIGN-1','NEON_OPEN_SIGN-1','NEON_OPEN_SIGN-2','NEON_OPEN_SIGN-1','NEON_OPEN_SIGN-1','NEON_OPEN_SIGN-1','NEON_OPEN_SIGN-2','NEON_OPEN_SIGN-1',]},],
 
           interactions: {
@@ -8714,15 +8768,19 @@ const OBJECTS = {
         default_state: 'ON',        states: [                {
               name: 'OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: ['NIGHT_LIGHT-1',]},                {
               name: 'TURNING_OFF',
               transition: 'OFF',
+              repeat_count: 0,
               frames: ['NIGHT_LIGHT-2','NIGHT_LIGHT-1',]},                {
               name: 'ON',
-              transition: 'ON',
+              transition: 'false',
+              repeat_count: 0,
               frames: ['NIGHT_LIGHT-2',]},                {
               name: 'TURNING_ON',
               transition: 'ON',
+              repeat_count: 0,
               frames: ['NIGHT_LIGHT-1','NIGHT_LIGHT-2',]},                                                      ],
 
           interactions: {
@@ -8823,7 +8881,7 @@ const OBJECTS = {
         },
         offset: {
           x:4, 
-          y:20
+          y:23
         },
         varieties: 8,
         solid: 1,
@@ -9034,7 +9092,7 @@ const OBJECTS = {
           y:0
         },
         size: {
-          h:14, 
+          h:17, 
           w:16
         },
         offset: {
@@ -9065,7 +9123,7 @@ const OBJECTS = {
               frames: []
               },            {
               name: 'ON',
-              transition: 'ON',
+              transition: 'false',
               frames: ['OVEN_1-5',]
               },               {
               name: 'TURNING_OFF',
@@ -9518,12 +9576,15 @@ const OBJECTS = {
         default_state: 'ON',        states: [                {
               name: 'OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                {
               name: 'ON',
-              transition: 'ON',
+              transition: 'false',
+              repeat_count: 0,
               frames: ['NEON_SIGN_PAST_PRESENT_FUTURE-1',]},                {
               name: 'FLICKERING',
-              transition: 'FLICKERING',
+              transition: 'false',
+              repeat_count: -1,
               frames: []},],
 
           interactions: {
@@ -9631,15 +9692,19 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [                {
               name: 'CHECKING_COIN_RETURN',
               transition: 'DEFAULT',
+              repeat_count: 0,
               frames: ['PAYPHONE-1',]},                {
               name: 'AWAITING_DIAL',
               transition: 'false',
+              repeat_count: 0,
               frames: ['PAYPHONE-4',]},                {
               name: 'DIALING',
               transition: 'CALLING',
+              repeat_count: 0,
               frames: ['PAYPHONE-4',]},                {
               name: 'AWAITING_PAYMENT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['PAYPHONE-4',]},            {
               name: 'RINGING',
               transition: 'DEFAULT',
@@ -9923,12 +9988,15 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [                {
               name: 'OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: ['LIT_SIGN_PIZZA-2',]},                {
               name: 'ON',
-              transition: 'ON',
+              transition: 'false',
+              repeat_count: 0,
               frames: ['LIT_SIGN_PIZZA-1',]},                {
               name: 'FLICKERING',
-              transition: 'FLICKERING',
+              transition: 'false',
+              repeat_count: -1,
               frames: ['LIT_SIGN_PIZZA-2','LIT_SIGN_PIZZA-1','LIT_SIGN_PIZZA-1','LIT_SIGN_PIZZA-1','LIT_SIGN_PIZZA-1','LIT_SIGN_PIZZA-2','LIT_SIGN_PIZZA-1','LIT_SIGN_PIZZA-1',]},],
 
           interactions: {
@@ -10116,12 +10184,15 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [                {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['POOP-1',]},                {
               name: 'TRAMPLED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['POOP-2',]},                {
               name: 'DESICCATED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['POOP-3',]},],
 
           interactions: {
@@ -10541,7 +10612,7 @@ const OBJECTS = {
           x:0, 
           y:1
         },
-        depth: 0,
+        depth: -2,
         sprite: {
           h:32, 
           w:32,
@@ -10619,7 +10690,7 @@ const OBJECTS = {
           x:0, 
           y:1
         },
-        depth: 0,
+        depth: -2,
         sprite: {
           h:32, 
           w:32,
@@ -10917,7 +10988,7 @@ const OBJECTS = {
           x:0, 
           y:1
         },
-        depth: 0,
+        depth: -2,
         sprite: {
           h:32, 
           w:16,
@@ -10925,12 +10996,12 @@ const OBJECTS = {
           y:0
         },
         size: {
-          h:14, 
+          h:12, 
           w:12
         },
         offset: {
           x:2, 
-          y:14
+          y:19
         },
         varieties: 3,
         solid: 1,
@@ -10943,12 +11014,15 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [                {
               name: 'MISSING_TRASH_BAG',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                {
               name: 'TRASH_BAG_EMPTY',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TRASH_CAN_PEBBLED-1',]},                {
               name: 'TRASH_BAG_FULL',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TRASH_CAN_PEBBLED-3',]},            {
               name: 'DEFAULT',
               transition: 'false',
@@ -11030,21 +11104,27 @@ const OBJECTS = {
         default_state: 'HARVESTED',        states: [                {
               name: 'HARVESTED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['RASPBERRY_CANE_1-1',]},                {
               name: 'HARVEST',
               transition: 'HARVESTED',
+              repeat_count: 0,
               frames: ['RASPBERRY_CANE_1-1',]},                {
               name: 'HARVESTABLE',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                {
               name: 'FLOWERING',
               transition: 'false',
+              repeat_count: 0,
               frames: ['RASPBERRY_CANE_1-2',]},                {
               name: 'UNREADY_HARVEST',
               transition: 'false',
+              repeat_count: 0,
               frames: ['RASPBERRY_CANE_1-3',]},                {
               name: 'FRUITING',
               transition: 'false',
+              repeat_count: 0,
               frames: ['RASPBERRY_CANE_1-4',]},                            ],
 
           interactions: {
@@ -11112,21 +11192,27 @@ const OBJECTS = {
         default_state: 'HARVESTED',        states: [                {
               name: 'HARVESTED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['RASPBERRY_CANE_2-1',]},                {
               name: 'HARVEST',
               transition: 'HARVESTED',
+              repeat_count: 0,
               frames: ['RASPBERRY_CANE_2-1',]},                {
               name: 'HARVESTABLE',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                {
               name: 'FLOWERING',
               transition: 'false',
+              repeat_count: 0,
               frames: ['RASPBERRY_CANE_2-2',]},                {
               name: 'UNREADY_HARVEST',
               transition: 'false',
+              repeat_count: 0,
               frames: ['RASPBERRY_CANE_2-3',]},                {
               name: 'FRUITING',
               transition: 'false',
+              repeat_count: 0,
               frames: ['RASPBERRY_CANE_2-4',]},                            ],
 
           interactions: {
@@ -11194,21 +11280,27 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [                {
               name: 'HARVESTED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['RASPBERRY_CANE_3-1',]},                {
               name: 'HARVEST',
               transition: 'HARVESTED',
+              repeat_count: 0,
               frames: []},                {
               name: 'HARVESTABLE',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                {
               name: 'FLOWERING',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                {
               name: 'UNREADY_HARVEST',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                {
               name: 'FRUITING',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                            ],
 
           interactions: {
@@ -11486,6 +11578,7 @@ const OBJECTS = {
         default_state: 'FLOWING',        states: [                {
               name: 'FLOWING',
               transition: 'false',
+              repeat_count: -1,
               frames: ['ROCK_RIVER_1-1','ROCK_RIVER_1-2','ROCK_RIVER_1-3',]},],
 
           interactions: {
@@ -11569,15 +11662,19 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [                {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['ROLLING_GATE_DOOR-16',]},                {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['ROLLING_GATE_DOOR-1',]},                {
               name: 'OPENING',
               transition: 'OPEN',
+              repeat_count: 0,
               frames: ['ROLLING_GATE_DOOR-2','ROLLING_GATE_DOOR-3','ROLLING_GATE_DOOR-4','ROLLING_GATE_DOOR-5','ROLLING_GATE_DOOR-6','ROLLING_GATE_DOOR-7','ROLLING_GATE_DOOR-8','ROLLING_GATE_DOOR-9','ROLLING_GATE_DOOR-10','ROLLING_GATE_DOOR-11','ROLLING_GATE_DOOR-12','ROLLING_GATE_DOOR-13','ROLLING_GATE_DOOR-14','ROLLING_GATE_DOOR-15','ROLLING_GATE_DOOR-16',]},                {
               name: 'CLOSING',
               transition: 'CLOSED',
+              repeat_count: 0,
               frames: ['ROLLING_GATE_DOOR-15','ROLLING_GATE_DOOR-14','ROLLING_GATE_DOOR-13','ROLLING_GATE_DOOR-12','ROLLING_GATE_DOOR-11','ROLLING_GATE_DOOR-10','ROLLING_GATE_DOOR-9','ROLLING_GATE_DOOR-8','ROLLING_GATE_DOOR-7','ROLLING_GATE_DOOR-6','ROLLING_GATE_DOOR-5','ROLLING_GATE_DOOR-4','ROLLING_GATE_DOOR-3','ROLLING_GATE_DOOR-2','ROLLING_GATE_DOOR-1',]},],
 
           interactions: {
@@ -11621,15 +11718,19 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [                {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['ROLLING_GATE_WIDE-16',]},                {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['ROLLING_GATE_WIDE-1',]},                {
               name: 'OPENING',
               transition: 'OPEN',
+              repeat_count: 0,
               frames: ['ROLLING_GATE_WIDE-2','ROLLING_GATE_WIDE-3','ROLLING_GATE_WIDE-4','ROLLING_GATE_WIDE-5','ROLLING_GATE_WIDE-6','ROLLING_GATE_WIDE-7','ROLLING_GATE_WIDE-8','ROLLING_GATE_WIDE-9','ROLLING_GATE_WIDE-10','ROLLING_GATE_WIDE-11','ROLLING_GATE_WIDE-12','ROLLING_GATE_WIDE-13','ROLLING_GATE_WIDE-14','ROLLING_GATE_WIDE-15','ROLLING_GATE_WIDE-16',]},                {
               name: 'CLOSING',
               transition: 'CLOSED',
+              repeat_count: 0,
               frames: ['ROLLING_GATE_WIDE-15','ROLLING_GATE_WIDE-14','ROLLING_GATE_WIDE-13','ROLLING_GATE_WIDE-12','ROLLING_GATE_WIDE-11','ROLLING_GATE_WIDE-10','ROLLING_GATE_WIDE-9','ROLLING_GATE_WIDE-8','ROLLING_GATE_WIDE-7','ROLLING_GATE_WIDE-6','ROLLING_GATE_WIDE-5','ROLLING_GATE_WIDE-4','ROLLING_GATE_WIDE-3','ROLLING_GATE_WIDE-2','ROLLING_GATE_WIDE-1',]},],
 
           interactions: {
@@ -11769,7 +11870,7 @@ const OBJECTS = {
           y:0
         },
         size: {
-          h:12, 
+          h:16, 
           w:32
         },
         offset: {
@@ -12613,6 +12714,7 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [                {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['STAFFED_COUNTER_BONEDEGA-11','STAFFED_COUNTER_BONEDEGA-12','STAFFED_COUNTER_BONEDEGA-13','STAFFED_COUNTER_BONEDEGA-14','STAFFED_COUNTER_BONEDEGA-15','STAFFED_COUNTER_BONEDEGA-16','STAFFED_COUNTER_BONEDEGA-16','STAFFED_COUNTER_BONEDEGA-15','STAFFED_COUNTER_BONEDEGA-14','STAFFED_COUNTER_BONEDEGA-15','STAFFED_COUNTER_BONEDEGA-16','STAFFED_COUNTER_BONEDEGA-15','STAFFED_COUNTER_BONEDEGA-14','STAFFED_COUNTER_BONEDEGA-15','STAFFED_COUNTER_BONEDEGA-16','STAFFED_COUNTER_BONEDEGA-17','STAFFED_COUNTER_BONEDEGA-18','STAFFED_COUNTER_BONEDEGA-19',]},                           {
               name: 'PRINTING_RECEIPT',
               transition: 'DEFAULT',
@@ -13284,7 +13386,7 @@ const OBJECTS = {
           y:0
         },
         size: {
-          h:12, 
+          h:14, 
           w:48
         },
         offset: {
@@ -13852,6 +13954,7 @@ const OBJECTS = {
         default_state: 'FLOWING',        states: [                {
               name: 'FLOWING',
               transition: 'false',
+              repeat_count: -1,
               frames: ['RIVER_POLE_SUNKEN-1','RIVER_POLE_SUNKEN-2','RIVER_POLE_SUNKEN-3',]},],
 
           interactions: {
@@ -13943,6 +14046,7 @@ const OBJECTS = {
         default_state: 'OFF',        states: [                {
               name: 'TOAST_BURNING',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TOASTER-12','TOASTER-12','TOASTER-12','TOASTER-12','TOASTER-12',]},            {
               name: 'OFF',
               transition: 'false',
@@ -13953,7 +14057,7 @@ const OBJECTS = {
               frames: ['TOASTER-1', 'TOASTER-13', 'TOASTER-13', 'TOASTER-5', ]
               },            {
               name: 'ON',
-              transition: 'ON',
+              transition: 'false',
               frames: ['TOASTER-5',]
               },               {
               name: 'TURNING_OFF',
@@ -14086,9 +14190,11 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [                {
               name: 'COIN_LOCKED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['DAILY_NEWS_BOX_-1',]},                {
               name: 'COIN_DISPENSING',
               transition: 'COIN_LOCKED',
+              repeat_count: 0,
               frames: ['DAILY_NEWS_BOX_-1','DAILY_NEWS_BOX_-2','DAILY_NEWS_BOX_-3','DAILY_NEWS_BOX_-4','DAILY_NEWS_BOX_-5','DAILY_NEWS_BOX_-6','DAILY_NEWS_BOX_-6','DAILY_NEWS_BOX_-6','DAILY_NEWS_BOX_-5','DAILY_NEWS_BOX_-4','DAILY_NEWS_BOX_-3','DAILY_NEWS_BOX_-2','DAILY_NEWS_BOX_-1',]},                           ],
 
           interactions: {
@@ -14240,15 +14346,19 @@ const OBJECTS = {
         default_state: 'RED',        states: [                {
               name: 'OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TRAFFIC_LIGHT_EAST-1',]},                {
               name: 'GREEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TRAFFIC_LIGHT_EAST-4',]},                {
               name: 'YELLOW',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TRAFFIC_LIGHT_EAST-3',]},                {
               name: 'RED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TRAFFIC_LIGHT_EAST-2',]},],
 
           interactions: {
@@ -14292,15 +14402,19 @@ const OBJECTS = {
         default_state: 'GREEN',        states: [                {
               name: 'OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                {
               name: 'GREEN',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                {
               name: 'YELLOW',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                {
               name: 'RED',
               transition: 'false',
+              repeat_count: 0,
               frames: []},],
 
           interactions: {
@@ -14344,15 +14458,19 @@ const OBJECTS = {
         default_state: 'GREEN',        states: [                {
               name: 'OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TRAFFIC_LIGHT_SOUTH-1',]},                {
               name: 'GREEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TRAFFIC_LIGHT_SOUTH-4',]},                {
               name: 'YELLOW',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TRAFFIC_LIGHT_SOUTH-3',]},                {
               name: 'RED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TRAFFIC_LIGHT_SOUTH-2',]},],
 
           interactions: {
@@ -14372,7 +14490,7 @@ const OBJECTS = {
           x:0, 
           y:1
         },
-        depth: 0,
+        depth: -2,
         sprite: {
           h:32, 
           w:16,
@@ -14380,12 +14498,12 @@ const OBJECTS = {
           y:0
         },
         size: {
-          h:14, 
+          h:10, 
           w:12
         },
         offset: {
           x:2, 
-          y:14
+          y:20
         },
         varieties: 7,
         solid: 1,
@@ -14410,12 +14528,15 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [                {
               name: 'MISSING_TRASH_BAG',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TRASH_DRUM-1',]},                {
               name: 'TRASH_BAG_EMPTY',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TRASH_DRUM-2',]},                {
               name: 'TRASH_BAG_FULL',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TRASH_DRUM-6',]},            {
               name: 'DEFAULT',
               transition: 'false',
@@ -14479,7 +14600,7 @@ const OBJECTS = {
           y:0
         },
         size: {
-          h:12, 
+          h:16, 
           w:16
         },
         offset: {
@@ -14546,7 +14667,7 @@ const OBJECTS = {
           y:0
         },
         size: {
-          h:12, 
+          h:16, 
           w:16
         },
         offset: {
@@ -15111,15 +15232,19 @@ const OBJECTS = {
         default_state: 'SIGNAL_HAND_WALK',        states: [                {
               name: 'SIGNAL_WALK_HAND',
               transition: 'false',
+              repeat_count: 0,
               frames: ['WALK_SIGNAL_SE_-5',]},                {
               name: 'SIGNAL_HAND_WALK',
               transition: 'false',
+              repeat_count: 0,
               frames: ['WALK_SIGNAL_SE_-3',]},                {
               name: 'SIGNAL_WARNING_HAND',
               transition: 'false',
+              repeat_count: 0,
               frames: ['WALK_SIGNAL_SE_-2','WALK_SIGNAL_SE_-4','WALK_SIGNAL_SE_-4','WALK_SIGNAL_SE_-4','WALK_SIGNAL_SE_-2','WALK_SIGNAL_SE_-2',]},                {
               name: 'SIGNAL_HAND_WARNING',
               transition: 'false',
+              repeat_count: 0,
               frames: ['WALK_SIGNAL_SE_-2','WALK_SIGNAL_SE_-1','WALK_SIGNAL_SE_-1','WALK_SIGNAL_SE_-1','WALK_SIGNAL_SE_-2','WALK_SIGNAL_SE_-2',]},],
 
           interactions: {
@@ -15163,15 +15288,19 @@ const OBJECTS = {
         default_state: 'SIGNAL_WARNING_HAND',        states: [                {
               name: 'SIGNAL_WALK_HAND',
               transition: 'false',
+              repeat_count: 0,
               frames: ['WALK_SIGNAL_W_-2',]},                {
               name: 'SIGNAL_HAND_WALK',
               transition: 'false',
+              repeat_count: 0,
               frames: ['WALK_SIGNAL_W_-3',]},                {
               name: 'SIGNAL_WARNING_HAND',
               transition: 'false',
+              repeat_count: 0,
               frames: ['WALK_SIGNAL_W_-2',]},                {
               name: 'SIGNAL_HAND_WARNING',
               transition: 'false',
+              repeat_count: 0,
               frames: ['WALK_SIGNAL_W_-2','WALK_SIGNAL_W_-1','WALK_SIGNAL_W_-1','WALK_SIGNAL_W_-1','WALK_SIGNAL_W_-2','WALK_SIGNAL_W_-2',]},],
 
           interactions: {
@@ -15215,12 +15344,15 @@ const OBJECTS = {
         default_state: 'JUNE',        states: [                {
               name: 'JUNE',
               transition: 'false',
+              repeat_count: 0,
               frames: ['WALL_CALENDAR-1',]},                {
               name: 'JULY',
               transition: 'false',
+              repeat_count: 0,
               frames: ['WALL_CALENDAR-2',]},                {
               name: 'AUGUST',
               transition: 'false',
+              repeat_count: 0,
               frames: ['WALL_CALENDAR-3',]},],
 
           interactions: {
@@ -15504,9 +15636,11 @@ const OBJECTS = {
         default_state: 'ON',        states: [                {
               name: 'OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: ['AC_WINDOW_UNIT-1',]},                {
               name: 'ON',
-              transition: 'ON',
+              transition: 'false',
+              repeat_count: 0,
               frames: ['AC_WINDOW_UNIT-1','AC_WINDOW_UNIT-2',]},],
 
           interactions: {
@@ -16636,9 +16770,11 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [                {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: []},                {
               name: 'NO_DRAWER',
               transition: 'false',
+              repeat_count: 0,
               frames: []},            {
               name: 'CLOSED',
               transition: 'false',
@@ -16850,7 +16986,7 @@ const OBJECTS = {
               frames: ['LAMP_YELLOW_TABLE-5', 'LAMP_YELLOW_TABLE-4', ]
               },            {
               name: 'ON',
-              transition: 'ON',
+              transition: 'false',
               frames: ['LAMP_YELLOW_TABLE-4',]
               },               {
               name: 'TURNING_OFF',

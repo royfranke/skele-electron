@@ -282,7 +282,9 @@ export default class ShopBlueprint {
         }
         if (this.prop.listing.slug == 'PHARMACY') {
             this.scene.manager.objectManager.newObjectToWorld(x, y-3, 'PHARMACY_AWNING');
-            this.scene.manager.objectManager.newObjectToWorld(x + 1, y + 1, 'TRASH_CAN_PEBBLED');
+            this.scene.manager.objectManager.newObjectToWorld(x + 3, y + 1, 'TRASH_CAN_PEBBLED');
+            this.scene.manager.objectManager.newObjectToWorld(x + 7, y + 1, 'GUMBALL_MACHINE');
+            this.scene.manager.objectManager.newObjectToWorld(x + 6, y + 1, 'DAILY_NEWS_BOX_');
         }
     }
 
@@ -297,7 +299,7 @@ export default class ShopBlueprint {
             lotto_sign.sprite.setDepth(this.gates[0].sprite.depth - 6);
             lotto_sign.setState('FLICKERING');
 
-            this.scene.manager.objectManager.newObjectToWorld(x - 4, y + 1, 'TRASH_DRUM');
+            this.scene.manager.objectManager.newObjectToWorld(x - 4, y + 1, 'TRASH_CAN_PEBBLED');
             this.scene.manager.objectManager.newObjectToWorld(x - 3, y - 12, 'POOP');
             this.scene.manager.fx.playFX('STINK_REPEAT', (x - 4) * 16, (y) * 16);
             this.scene.manager.fx.playFX('FLY_8', (x - 4) * 16, (y) * 16);

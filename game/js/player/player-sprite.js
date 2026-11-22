@@ -11,7 +11,7 @@ export default class PlayerSprite {
     this.scene = scene;
     this.facing = 's';
     this.dir_faces = SPRITE_DIR.DIR_FACES;
-    this.sprite = this.scene.physics.add.sprite(0,0, "player-IDLE", 0).setSize(16, 12).setOffset(8, 16);
+    this.sprite = this.scene.physics.add.sprite(0,0, "player-IDLE", 0).setSize(8, 8).setOffset(12, 22);
   }
 
   setCollider() {
