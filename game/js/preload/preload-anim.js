@@ -35,7 +35,7 @@ export default class PreloadAnim {
               key: keyname,
               frames: state_frames,
               frameRate: 8,
-              repeat: 0,
+              repeat: state.repeat_count ?? state.repeat ?? 0,
             });
             used_keys.push(keyname);
           }
