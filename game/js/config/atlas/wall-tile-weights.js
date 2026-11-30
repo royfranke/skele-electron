@@ -315,7 +315,7 @@ const TILE_WEIGHTS = {
           }],
         LOWER_:
           [{
-            index: [132, 133, 134],
+            index: [131, 132, 133, 134],
             weight: 1
           }],
         LOWER_RIGHT_:
@@ -955,11 +955,7 @@ const TILE_WEIGHTS = {
             weight: 1
           }],
       },
-},
-  STONE: {
-},
-  STUCCO: {
-    YELLOW_WORN_: {
+    GRAY_COMMERCIAL_: {
         TOP_LEFT_:
           [{
             index: [364],
@@ -967,42 +963,93 @@ const TILE_WEIGHTS = {
           }],
         TOP_:
           [{
-            index: [365, 366, 367, 368],
+            index: [365, 366, 367],
             weight: 1
           }],
         TOP_RIGHT_:
           [{
-            index: [369],
+            index: [368],
             weight: 1
           }],
           MID_LEFT_:
           [{
-            index: [370],
+            index: [369, 374],
             weight: 1
           }],
         MID_:
           [{
-            index: [371, 372, 373, 374],
+            index: [370, 371, 372, 375, 376, 377],
             weight: 1
           }],
         MID_RIGHT_:
           [{
-            index: [375],
+            index: [373, 378],
             weight: 1
           }],
           LOWER_LEFT_:
           [{
-            index: [376],
+            index: [379],
             weight: 1
           }],
         LOWER_:
           [{
-            index: [377, 378, 379, 380],
+            index: [380, 381, 382],
             weight: 1
           }],
         LOWER_RIGHT_:
           [{
-            index: [381],
+            index: [383],
+            weight: 1
+          }],
+      },
+},
+  STONE: {
+},
+  STUCCO: {
+    YELLOW_WORN_: {
+        TOP_LEFT_:
+          [{
+            index: [384],
+            weight: 1
+          }],
+        TOP_:
+          [{
+            index: [385, 386, 387, 388],
+            weight: 1
+          }],
+        TOP_RIGHT_:
+          [{
+            index: [389],
+            weight: 1
+          }],
+          MID_LEFT_:
+          [{
+            index: [390],
+            weight: 1
+          }],
+        MID_:
+          [{
+            index: [391, 392, 393, 394],
+            weight: 1
+          }],
+        MID_RIGHT_:
+          [{
+            index: [395],
+            weight: 1
+          }],
+          LOWER_LEFT_:
+          [{
+            index: [396],
+            weight: 1
+          }],
+        LOWER_:
+          [{
+            index: [397, 398, 399, 400],
+            weight: 1
+          }],
+        LOWER_RIGHT_:
+          [{
+            index: [401],
             weight: 1
           }],
       },
@@ -1011,114 +1058,10 @@ const TILE_WEIGHTS = {
     SECTIONED_: {
         TOP_LEFT_:
           [{
-            index: [393],
+            index: [413],
             weight: 1
           }],
           TOP_RIGHT_:
-          [{
-            index: [394],
-            weight: 1
-          }],
-          MID_LEFT_:
-          [{
-            index: [395],
-            weight: 1
-          }],
-          MID_RIGHT_:
-          [{
-            index: [396],
-            weight: 1
-          }],
-          LOWER_LEFT_:
-          [{
-            index: [382],
-            weight: 1
-          }],
-          LOWER_RIGHT_:
-          [{
-            index: [383],
-            weight: 1
-          }],
-      },
-    TOPVIEW_: {
-        TOP_LEFT_:
-          [{
-            index: [384],
-            weight: 1
-          }],
-        TOP_:
-          [{
-            index: [385, 388, 391],
-            weight: 1
-          }],
-        TOP_RIGHT_:
-          [{
-            index: [386],
-            weight: 1
-          }],
-          MID_LEFT_:
-          [{
-            index: [387],
-            weight: 1
-          }],
-          MID_RIGHT_:
-          [{
-            index: [389],
-            weight: 1
-          }],
-          LOWER_LEFT_:
-          [{
-            index: [390],
-            weight: 1
-          }],
-          LOWER_RIGHT_:
-          [{
-            index: [392],
-            weight: 1
-          }],
-      },
-    SECTIONED_CEMENT_: {
-                          LOWER_:
-          [{
-            index: [397, 398, 399],
-            weight: 1
-          }],
-        },
-    SECTIONED_CARPET_: {
-                          LOWER_:
-          [{
-            index: [400, 401, 402],
-            weight: 1
-          }],
-        },
-    SECTIONED_TILE_: {
-                          LOWER_:
-          [{
-            index: [403, 404, 405],
-            weight: 1
-          }],
-        },
-    SECTIONED_PLANK_: {
-                          LOWER_:
-          [{
-            index: [406, 407, 408],
-            weight: 1
-          }],
-        },
-},
-  SIDING: {
-    BLUE_WOOD_: {
-        TOP_LEFT_:
-          [{
-            index: [409],
-            weight: 1
-          }],
-        TOP_:
-          [{
-            index: [410, 411, 412, 413],
-            weight: 1
-          }],
-        TOP_RIGHT_:
           [{
             index: [414],
             weight: 1
@@ -1128,452 +1071,556 @@ const TILE_WEIGHTS = {
             index: [415],
             weight: 1
           }],
-        MID_:
+          MID_RIGHT_:
           [{
-            index: [416, 417, 418, 419],
-            weight: 1
-          }],
-        MID_RIGHT_:
-          [{
-            index: [420],
+            index: [416],
             weight: 1
           }],
           LOWER_LEFT_:
           [{
-            index: [421],
+            index: [402],
+            weight: 1
+          }],
+          LOWER_RIGHT_:
+          [{
+            index: [403],
+            weight: 1
+          }],
+      },
+    TOPVIEW_: {
+        TOP_LEFT_:
+          [{
+            index: [404],
+            weight: 1
+          }],
+        TOP_:
+          [{
+            index: [405, 408, 411],
+            weight: 1
+          }],
+        TOP_RIGHT_:
+          [{
+            index: [406],
+            weight: 1
+          }],
+          MID_LEFT_:
+          [{
+            index: [407],
+            weight: 1
+          }],
+          MID_RIGHT_:
+          [{
+            index: [409],
+            weight: 1
+          }],
+          LOWER_LEFT_:
+          [{
+            index: [410],
+            weight: 1
+          }],
+          LOWER_RIGHT_:
+          [{
+            index: [412],
+            weight: 1
+          }],
+      },
+    SECTIONED_CEMENT_: {
+                          LOWER_:
+          [{
+            index: [417, 418, 419],
+            weight: 1
+          }],
+        },
+    SECTIONED_CARPET_: {
+                          LOWER_:
+          [{
+            index: [420, 421, 422],
+            weight: 1
+          }],
+        },
+    SECTIONED_TILE_: {
+                          LOWER_:
+          [{
+            index: [423, 424, 425],
+            weight: 1
+          }],
+        },
+    SECTIONED_PLANK_: {
+                          LOWER_:
+          [{
+            index: [426, 427, 428],
+            weight: 1
+          }],
+        },
+},
+  SIDING: {
+    BLUE_WOOD_: {
+        TOP_LEFT_:
+          [{
+            index: [429],
+            weight: 1
+          }],
+        TOP_:
+          [{
+            index: [430, 431, 432, 433],
+            weight: 1
+          }],
+        TOP_RIGHT_:
+          [{
+            index: [434],
+            weight: 1
+          }],
+          MID_LEFT_:
+          [{
+            index: [435],
+            weight: 1
+          }],
+        MID_:
+          [{
+            index: [436, 437, 438, 439],
+            weight: 1
+          }],
+        MID_RIGHT_:
+          [{
+            index: [440],
+            weight: 1
+          }],
+          LOWER_LEFT_:
+          [{
+            index: [441],
             weight: 1
           }],
         LOWER_:
           [{
-            index: [422, 423, 424, 425],
+            index: [442, 443, 444, 445],
             weight: 1
           }],
         LOWER_RIGHT_:
           [{
-            index: [426],
+            index: [446],
             weight: 1
           }],
       },
     GRAY_WOOD_: {
         TOP_LEFT_:
           [{
-            index: [427],
+            index: [447],
             weight: 1
           }],
         TOP_:
           [{
-            index: [428, 429, 430, 431],
+            index: [448, 449, 450, 451],
             weight: 1
           }],
         TOP_RIGHT_:
           [{
-            index: [432],
+            index: [452],
             weight: 1
           }],
           MID_LEFT_:
           [{
-            index: [433],
+            index: [453],
             weight: 1
           }],
         MID_:
           [{
-            index: [434, 435, 436, 437],
+            index: [454, 455, 456, 457],
             weight: 1
           }],
         MID_RIGHT_:
           [{
-            index: [438],
+            index: [458],
             weight: 1
           }],
           LOWER_LEFT_:
           [{
-            index: [439],
+            index: [459],
             weight: 1
           }],
         LOWER_:
           [{
-            index: [440, 441, 442, 443],
+            index: [460, 461, 462, 463],
             weight: 1
           }],
         LOWER_RIGHT_:
           [{
-            index: [444],
+            index: [464],
             weight: 1
           }],
       },
     ORANGE_WOOD_: {
         TOP_LEFT_:
           [{
-            index: [445],
+            index: [465],
             weight: 1
           }],
         TOP_:
           [{
-            index: [446, 447, 448, 449],
+            index: [466, 467, 468, 469],
             weight: 1
           }],
         TOP_RIGHT_:
           [{
-            index: [450],
+            index: [470],
             weight: 1
           }],
           MID_LEFT_:
           [{
-            index: [451],
+            index: [471],
             weight: 1
           }],
         MID_:
           [{
-            index: [452, 453, 454, 455],
+            index: [472, 473, 474, 475],
             weight: 1
           }],
         MID_RIGHT_:
           [{
-            index: [456],
+            index: [476],
             weight: 1
           }],
           LOWER_LEFT_:
           [{
-            index: [457],
+            index: [477],
             weight: 1
           }],
         LOWER_:
           [{
-            index: [458, 459, 460, 461],
+            index: [478, 479, 480, 481],
             weight: 1
           }],
         LOWER_RIGHT_:
           [{
-            index: [462],
+            index: [482],
             weight: 1
           }],
       },
     PURPLE_WOOD_: {
         TOP_LEFT_:
           [{
-            index: [463],
+            index: [483],
             weight: 1
           }],
         TOP_:
           [{
-            index: [464, 465, 466, 467],
+            index: [484, 485, 486, 487],
             weight: 1
           }],
         TOP_RIGHT_:
           [{
-            index: [468],
+            index: [488],
             weight: 1
           }],
           MID_LEFT_:
           [{
-            index: [469],
+            index: [489],
             weight: 1
           }],
         MID_:
           [{
-            index: [470, 471, 472, 473],
+            index: [490, 491, 492, 493],
             weight: 1
           }],
         MID_RIGHT_:
           [{
-            index: [474],
+            index: [494],
             weight: 1
           }],
           LOWER_LEFT_:
           [{
-            index: [475],
+            index: [495],
             weight: 1
           }],
         LOWER_:
           [{
-            index: [476, 477, 478, 479],
+            index: [496, 497, 498, 499],
             weight: 1
           }],
         LOWER_RIGHT_:
           [{
-            index: [480],
+            index: [500],
             weight: 1
           }],
       },
     YELLOW_WOOD_: {
         TOP_LEFT_:
           [{
-            index: [481],
+            index: [501],
             weight: 1
           }],
         TOP_:
           [{
-            index: [482, 483, 484, 485],
+            index: [502, 503, 504, 505],
             weight: 1
           }],
         TOP_RIGHT_:
           [{
-            index: [486],
+            index: [506],
             weight: 1
           }],
           MID_LEFT_:
           [{
-            index: [487],
+            index: [507],
             weight: 1
           }],
         MID_:
           [{
-            index: [488, 489, 490, 491],
+            index: [508, 509, 510, 511],
             weight: 1
           }],
         MID_RIGHT_:
           [{
-            index: [492],
+            index: [512],
             weight: 1
           }],
           LOWER_LEFT_:
           [{
-            index: [493],
+            index: [513],
             weight: 1
           }],
         LOWER_:
           [{
-            index: [494, 495, 496, 497],
+            index: [514, 515, 516, 517],
             weight: 1
           }],
         LOWER_RIGHT_:
           [{
-            index: [498],
+            index: [518],
             weight: 1
           }],
       },
     GREEN_DARK_WOOD_: {
         TOP_LEFT_:
           [{
-            index: [499],
+            index: [519],
             weight: 1
           }],
         TOP_:
           [{
-            index: [500, 501, 502, 503],
+            index: [520, 521, 522, 523],
             weight: 1
           }],
         TOP_RIGHT_:
           [{
-            index: [504],
+            index: [524],
             weight: 1
           }],
           MID_LEFT_:
           [{
-            index: [505],
+            index: [525],
             weight: 1
           }],
         MID_:
           [{
-            index: [506, 507, 508, 509],
+            index: [526, 527, 528, 529],
             weight: 1
           }],
         MID_RIGHT_:
           [{
-            index: [510],
+            index: [530],
             weight: 1
           }],
           LOWER_LEFT_:
           [{
-            index: [511],
+            index: [531],
             weight: 1
           }],
         LOWER_:
           [{
-            index: [512, 513, 514, 515],
+            index: [532, 533, 534, 535],
             weight: 1
           }],
         LOWER_RIGHT_:
           [{
-            index: [516],
+            index: [536],
             weight: 1
           }],
       },
     WHITE_WOOD_: {
         TOP_LEFT_:
           [{
-            index: [517],
+            index: [537],
             weight: 1
           }],
         TOP_:
           [{
-            index: [518, 519, 520, 521],
+            index: [538, 539, 540, 541],
             weight: 1
           }],
         TOP_RIGHT_:
           [{
-            index: [522],
+            index: [542],
             weight: 1
           }],
           MID_LEFT_:
           [{
-            index: [523],
+            index: [543],
             weight: 1
           }],
         MID_:
           [{
-            index: [524, 525, 526, 527],
+            index: [544, 545, 546, 547],
             weight: 1
           }],
         MID_RIGHT_:
           [{
-            index: [528],
+            index: [548],
             weight: 1
           }],
           LOWER_LEFT_:
           [{
-            index: [529],
+            index: [549],
             weight: 1
           }],
         LOWER_:
           [{
-            index: [530, 531, 532, 533],
+            index: [550, 551, 552, 553],
             weight: 1
           }],
         LOWER_RIGHT_:
           [{
-            index: [534],
+            index: [554],
             weight: 1
           }],
       },
     RED_WOOD_: {
         TOP_LEFT_:
           [{
-            index: [535],
+            index: [555],
             weight: 1
           }],
         TOP_:
           [{
-            index: [536, 537, 538, 539],
+            index: [556, 557, 558, 559],
             weight: 1
           }],
         TOP_RIGHT_:
           [{
-            index: [540],
+            index: [560],
             weight: 1
           }],
           MID_LEFT_:
           [{
-            index: [541],
+            index: [561],
             weight: 1
           }],
         MID_:
           [{
-            index: [542, 543, 544, 545],
+            index: [562, 563, 564, 565],
             weight: 1
           }],
         MID_RIGHT_:
           [{
-            index: [546],
+            index: [566],
             weight: 1
           }],
           LOWER_LEFT_:
           [{
-            index: [547],
+            index: [567],
             weight: 1
           }],
         LOWER_:
           [{
-            index: [548, 549, 550, 551],
+            index: [568, 569, 570, 571],
             weight: 1
           }],
         LOWER_RIGHT_:
           [{
-            index: [552],
+            index: [572],
             weight: 1
           }],
       },
     GREEN_WEATHERED_WOOD_: {
         TOP_LEFT_:
           [{
-            index: [553],
+            index: [573],
             weight: 1
           }],
         TOP_:
           [{
-            index: [554, 555, 556, 557],
+            index: [574, 575, 576, 577],
             weight: 1
           }],
         TOP_RIGHT_:
           [{
-            index: [558],
+            index: [578],
             weight: 1
           }],
           MID_LEFT_:
           [{
-            index: [559],
+            index: [579],
             weight: 1
           }],
         MID_:
           [{
-            index: [560, 561, 562, 563],
+            index: [580, 581, 582, 583],
             weight: 1
           }],
         MID_RIGHT_:
           [{
-            index: [564],
+            index: [584],
             weight: 1
           }],
           LOWER_LEFT_:
           [{
-            index: [565],
+            index: [585],
             weight: 1
           }],
         LOWER_:
           [{
-            index: [566, 567, 568, 569],
+            index: [586, 587, 588, 589],
             weight: 1
           }],
         LOWER_RIGHT_:
           [{
-            index: [570],
+            index: [590],
             weight: 1
           }],
       },
     DARK_BLUE_WOOD_: {
         TOP_LEFT_:
           [{
-            index: [571],
+            index: [591],
             weight: 1
           }],
         TOP_:
           [{
-            index: [572, 573, 574, 575],
+            index: [592, 593, 594, 595],
             weight: 1
           }],
         TOP_RIGHT_:
           [{
-            index: [576],
+            index: [596],
             weight: 1
           }],
           MID_LEFT_:
           [{
-            index: [577],
+            index: [597],
             weight: 1
           }],
         MID_:
           [{
-            index: [578, 579, 580, 581],
+            index: [598, 599, 600, 601],
             weight: 1
           }],
         MID_RIGHT_:
           [{
-            index: [582],
+            index: [602],
             weight: 1
           }],
           LOWER_LEFT_:
           [{
-            index: [583],
+            index: [603],
             weight: 1
           }],
         LOWER_:
           [{
-            index: [584, 585, 586, 587],
+            index: [604, 605, 606, 607],
             weight: 1
           }],
         LOWER_RIGHT_:
           [{
-            index: [588],
+            index: [608],
             weight: 1
           }],
       },

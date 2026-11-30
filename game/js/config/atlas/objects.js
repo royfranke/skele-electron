@@ -91,7 +91,7 @@ const OBJECTS = {
               frames: ['ANSWERING_MACHINE-1',]},                {
               name: 'NEW_MESSAGES',
               transition: 'false',
-              repeat_count: 0,
+              repeat_count: -1,
               frames: ['ANSWERING_MACHINE-2','ANSWERING_MACHINE-2','ANSWERING_MACHINE-2','ANSWERING_MACHINE-1','ANSWERING_MACHINE-1','ANSWERING_MACHINE-2','ANSWERING_MACHINE-2','ANSWERING_MACHINE-2','ANSWERING_MACHINE-1','ANSWERING_MACHINE-1',]},],
 
           interactions: {
@@ -352,25 +352,27 @@ const OBJECTS = {
         loot: [
                   ],
         actions: [ {
-            name: 'TURN ON', stateTrigger: 'TURNING_ON', validStates: ['OFF']
+            name: 'TURN ON WATER', stateTrigger: 'TURNING_WATER_ON', validStates: ['WATER_OFF']
           }, {
-            name: 'TURN OFF', stateTrigger: 'TURNING_OFF', validStates: ['ON']
+            name: 'TURN OFF WATER', stateTrigger: 'TURNING_WATER_OFF', validStates: ['WATER_ON']
           }],
         default_state: 'OFF',        states: [            {
-              name: 'OFF',
+              name: 'WATER_OFF',
               transition: 'false',
-              frames: ['BATHROOM_SINK-1',]
+              repeat_count: 0,
+              frames: []
               },               {
-              name: 'TURNING_ON',
-              transition: 'ON',
+              name: 'TURNING_WATER_ON',
+              transition: 'WATER_ON',
               frames: []
               },            {
-              name: 'ON',
+              name: 'WATER_ON',
               transition: 'false',
+              repeat_count: -1,
               frames: []
               },               {
-              name: 'TURNING_OFF',
-              transition: 'OFF',
+              name: 'TURNING_WATER_OFF',
+              transition: 'WATER_OFF',
               frames: []
               },],
 
@@ -419,6 +421,7 @@ const OBJECTS = {
         default_state: 'EMPTY_TUB',        states: [            {
               name: 'EMPTY_TUB',
               transition: 'false',
+              repeat_count: 0,
               frames: ['BATHTUB-1',]
               },               {
               name: 'FILLING_TUB',
@@ -427,6 +430,7 @@ const OBJECTS = {
               },            {
               name: 'FULL_TUB',
               transition: 'false',
+              repeat_count: 0,
               frames: ['BATHTUB-11',]
               },               {
               name: 'DRAINING_TUB',
@@ -559,6 +563,7 @@ const OBJECTS = {
         default_state: 'ON',        states: [            {
               name: 'OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: ['LAMP_BLUE_TABLE-5',]
               },               {
               name: 'TURNING_ON',
@@ -567,6 +572,7 @@ const OBJECTS = {
               },            {
               name: 'ON',
               transition: 'false',
+              repeat_count: 0,
               frames: ['LAMP_BLUE_TABLE-4',]
               },               {
               name: 'TURNING_OFF',
@@ -889,6 +895,7 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'RUMMAGING',
@@ -3232,6 +3239,7 @@ const OBJECTS = {
               frames: []},            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['LAUNDRY_COMMERCIAL_DRYER-9',]
               },               {
               name: 'OPENING',
@@ -3240,6 +3248,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['LAUNDRY_COMMERCIAL_DRYER-12',]
               },               {
               name: 'CLOSING',
@@ -3301,6 +3310,7 @@ const OBJECTS = {
               frames: ['COMMERCIAL_FREEZER-1',]},            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['COMMERCIAL_FREEZER-2',]
               },               {
               name: 'OPENING',
@@ -3309,6 +3319,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['COMMERCIAL_FREEZER-6',]
               },               {
               name: 'CLOSING',
@@ -3503,7 +3514,7 @@ const OBJECTS = {
           x:0, 
           y:0
         },
-        depth: 0,
+        depth: -14,
         sprite: {
           h:36, 
           w:32,
@@ -3543,7 +3554,7 @@ const OBJECTS = {
           x:0, 
           y:0
         },
-        depth: 0,
+        depth: -14,
         sprite: {
           h:36, 
           w:32,
@@ -3583,7 +3594,7 @@ const OBJECTS = {
           x:0, 
           y:0
         },
-        depth: 0,
+        depth: -14,
         sprite: {
           h:36, 
           w:32,
@@ -3623,7 +3634,7 @@ const OBJECTS = {
           x:0, 
           y:0
         },
-        depth: 0,
+        depth: -14,
         sprite: {
           h:36, 
           w:32,
@@ -3663,7 +3674,7 @@ const OBJECTS = {
           x:0, 
           y:0
         },
-        depth: 0,
+        depth: -14,
         sprite: {
           h:36, 
           w:32,
@@ -4247,6 +4258,7 @@ const OBJECTS = {
               frames: ['WOOD_SIDE_TABLE_NO_DRAWER-1',]},            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'OPENING',
@@ -4255,6 +4267,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'CLOSING',
@@ -4350,6 +4363,7 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['DOORMAT_1-1',]
               },               {
               name: 'LOOKING_UNDER',
@@ -4400,6 +4414,7 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['DOORMAT_2-1',]
               },               {
               name: 'LOOKING_UNDER',
@@ -4450,6 +4465,7 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['DOORMAT_3-1',]
               },               {
               name: 'LOOKING_UNDER',
@@ -4664,6 +4680,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['DRESSER_1-1',]
               },               {
               name: 'OPENING',
@@ -4672,6 +4689,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['DRESSER_1-4',]
               },               {
               name: 'CLOSING',
@@ -4811,6 +4829,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['EXT_DOOR_WINDOWS_GRAY-1',]
               },               {
               name: 'OPENING',
@@ -4819,6 +4838,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['EXT_DOOR_WINDOWS_GRAY-5',]
               },               {
               name: 'CLOSING',
@@ -4877,6 +4897,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['EXT_DOOR_WINDOWS_GREEN-1',]
               },               {
               name: 'OPENING',
@@ -4885,6 +4906,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['EXT_DOOR_WINDOWS_GREEN-5',]
               },               {
               name: 'CLOSING',
@@ -4943,6 +4965,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['EXT_DOOR_WINDOWS_WHITE-1',]
               },               {
               name: 'OPENING',
@@ -4951,6 +4974,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['EXT_DOOR_WINDOWS_WHITE-5',]
               },               {
               name: 'CLOSING',
@@ -5009,6 +5033,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['EXT_DOOR_WINDOWS_YELLOW-1',]
               },               {
               name: 'OPENING',
@@ -5017,6 +5042,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['EXT_DOOR_WINDOWS_YELLOW-5',]
               },               {
               name: 'CLOSING',
@@ -5073,6 +5099,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['EXT_DOOR_STORE_STOOP_1-1',]
               },               {
               name: 'OPENING',
@@ -5081,6 +5108,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['EXT_DOOR_STORE_STOOP_1-5',]
               },               {
               name: 'CLOSING',
@@ -5133,6 +5161,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['EXT_DOOR_STORE_BLACK-1',]
               },               {
               name: 'OPENING',
@@ -5141,6 +5170,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['EXT_DOOR_STORE_BLACK-5',]
               },               {
               name: 'CLOSING',
@@ -5193,6 +5223,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['EXT_DOOR_STORE_METAL-1',]
               },               {
               name: 'OPENING',
@@ -5201,6 +5232,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['EXT_DOOR_STORE_METAL-5',]
               },               {
               name: 'CLOSING',
@@ -5253,6 +5285,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['EXT_DOOR_STORE_WHITE-1',]
               },               {
               name: 'OPENING',
@@ -5261,6 +5294,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['EXT_DOOR_STORE_WHITE-5',]
               },               {
               name: 'CLOSING',
@@ -5551,6 +5585,46 @@ const OBJECTS = {
           interactions: {
                                   },
     },
+          EXT_WINDOW_2_SINGLE_BLUE_BLACK: {
+        name: 'Ext Window 2 Single Blue Black',
+        slug: 'EXT_WINDOW_2_SINGLE_BLUE_BLACK', 
+        type: 'WINDOW_EXT_',
+        bounding: {
+          h:3, 
+          w:2
+        },
+        base: {
+          h:1, 
+          w:2,
+          x:0, 
+          y:2
+        },
+        depth: 0,
+        sprite: {
+          h:39, 
+          w:32,
+          x:0, 
+          y:0
+        },
+        size: {
+          h:24, 
+          w:17
+        },
+        offset: {
+          x:8, 
+          y:8
+        },
+        varieties: 1,
+        solid: 0,
+        portal: 0,
+        loot: [
+                  ],
+        actions: [],
+        default_state: 'DEFAULT',        states: [],
+
+          interactions: {
+                                  },
+    },
           EXT_WINDOW_2_SINGLE_BROWN: {
         name: 'Ext Window 2 Single Brown',
         slug: 'EXT_WINDOW_2_SINGLE_BROWN', 
@@ -5671,6 +5745,46 @@ const OBJECTS = {
           interactions: {
                                   },
     },
+          EXT_WINDOW_2_SINGLE_GREEN_GRAY: {
+        name: 'Ext Window 2 Single Green Gray',
+        slug: 'EXT_WINDOW_2_SINGLE_GREEN_GRAY', 
+        type: 'WINDOW_EXT_',
+        bounding: {
+          h:3, 
+          w:2
+        },
+        base: {
+          h:1, 
+          w:2,
+          x:0, 
+          y:2
+        },
+        depth: 0,
+        sprite: {
+          h:39, 
+          w:32,
+          x:0, 
+          y:0
+        },
+        size: {
+          h:24, 
+          w:17
+        },
+        offset: {
+          x:8, 
+          y:8
+        },
+        varieties: 1,
+        solid: 0,
+        portal: 0,
+        loot: [
+                  ],
+        actions: [],
+        default_state: 'DEFAULT',        states: [],
+
+          interactions: {
+                                  },
+    },
           EXT_WINDOW_2_SINGLE_RED: {
         name: 'Ext Window 2 Single Red',
         slug: 'EXT_WINDOW_2_SINGLE_RED', 
@@ -5739,6 +5853,46 @@ const OBJECTS = {
         offset: {
           x:8, 
           y:15
+        },
+        varieties: 1,
+        solid: 0,
+        portal: 0,
+        loot: [
+                  ],
+        actions: [],
+        default_state: 'DEFAULT',        states: [],
+
+          interactions: {
+                                  },
+    },
+          EXT_WINDOW_2_SINGLE_WHITE_BLACK: {
+        name: 'Ext Window 2 Single White Black',
+        slug: 'EXT_WINDOW_2_SINGLE_WHITE_BLACK', 
+        type: 'WINDOW_EXT_',
+        bounding: {
+          h:3, 
+          w:2
+        },
+        base: {
+          h:1, 
+          w:2,
+          x:0, 
+          y:2
+        },
+        depth: 0,
+        sprite: {
+          h:39, 
+          w:32,
+          x:0, 
+          y:0
+        },
+        size: {
+          h:24, 
+          w:17
+        },
+        offset: {
+          x:8, 
+          y:8
         },
         varieties: 1,
         solid: 0,
@@ -5953,6 +6107,7 @@ const OBJECTS = {
         default_state: 'OFF',        states: [            {
               name: 'OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: ['FLOOR_LAMP_1-2',]
               },               {
               name: 'TURNING_ON',
@@ -5961,6 +6116,7 @@ const OBJECTS = {
               },            {
               name: 'ON',
               transition: 'false',
+              repeat_count: 0,
               frames: ['FLOOR_LAMP_1-1',]
               },               {
               name: 'TURNING_OFF',
@@ -6093,6 +6249,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['FRIDGE-1',]
               },               {
               name: 'OPENING',
@@ -6101,6 +6258,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['FRIDGE-4',]
               },               {
               name: 'CLOSING',
@@ -6234,6 +6392,7 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['OBJ_FLYER_GRAY-1',]
               },               {
               name: 'READING',
@@ -7272,6 +7431,7 @@ const OBJECTS = {
               frames: ['HOME_PHONE_WALL_MOUNTED-1',]},            {
               name: 'RINGING',
               transition: 'DEFAULT',
+              repeat_count: 0,
               frames: ['HOME_PHONE_WALL_MOUNTED-2','HOME_PHONE_WALL_MOUNTED-4','HOME_PHONE_WALL_MOUNTED-3','HOME_PHONE_WALL_MOUNTED-4','HOME_PHONE_WALL_MOUNTED-3','HOME_PHONE_WALL_MOUNTED-4','HOME_PHONE_WALL_MOUNTED-3','HOME_PHONE_WALL_MOUNTED-4','HOME_PHONE_WALL_MOUNTED-2','HOME_PHONE_WALL_MOUNTED-2',]
               },               {
               name: 'ANSWERING',
@@ -7280,18 +7440,22 @@ const OBJECTS = {
               },            {
               name: 'AWAITING_DIAL',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'AWAITING_PAYMENT',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'CALLING',
               transition: 'false',
+              repeat_count: 0,
               frames: ['HOME_PHONE_WALL_MOUNTED-1',]
               }, {
               name: 'DIALING',
               transition: 'CALLING',
+              repeat_count: 0,
               frames: ['HOME_PHONE_WALL_MOUNTED-1',]
               },                {
               name: 'HANGING_UP',
@@ -7300,6 +7464,7 @@ const OBJECTS = {
               },                                       {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['HOME_PHONE_WALL_MOUNTED-2',]
               },               ],
 
@@ -7388,6 +7553,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['INT_DOOR_GREEN-1',]
               },               {
               name: 'OPENING',
@@ -7396,6 +7562,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['INT_DOOR_GREEN-5',]
               },               {
               name: 'CLOSING',
@@ -7448,6 +7615,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['INT_DOOR_GREEN_SIGN-1',]
               },               {
               name: 'OPENING',
@@ -7456,6 +7624,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['INT_DOOR_GREEN_SIGN-5',]
               },               {
               name: 'CLOSING',
@@ -7508,6 +7677,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['INT_DOOR_RED_BROWN-1',]
               },               {
               name: 'OPENING',
@@ -7516,6 +7686,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['INT_DOOR_RED_BROWN-5',]
               },               {
               name: 'CLOSING',
@@ -7568,6 +7739,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['INT_DOOR_RED_BROWN_SIGN-1',]
               },               {
               name: 'OPENING',
@@ -7576,6 +7748,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['INT_DOOR_RED_BROWN_SIGN-5',]
               },               {
               name: 'CLOSING',
@@ -7628,6 +7801,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['INT_DOOR_WHITE-1',]
               },               {
               name: 'OPENING',
@@ -7636,6 +7810,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['INT_DOOR_WHITE-5',]
               },               {
               name: 'CLOSING',
@@ -7688,6 +7863,7 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['INT_DOOR_SIDE_WHITE-7',]
               },               {
               name: 'OPENING',
@@ -7696,6 +7872,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['INT_DOOR_SIDE_WHITE-1',]
               },               {
               name: 'CLOSING',
@@ -7709,6 +7886,46 @@ const OBJECTS = {
           HALF_WALL_OUTLET_1: {
         name: 'Interior Half Wall with Outlet',
         slug: 'HALF_WALL_OUTLET_1', 
+        type: 'HALf_WALL',
+        bounding: {
+          h:2, 
+          w:5
+        },
+        base: {
+          h:1, 
+          w:5,
+          x:0, 
+          y:1
+        },
+        depth: -12,
+        sprite: {
+          h:20, 
+          w:80,
+          x:0, 
+          y:0
+        },
+        size: {
+          h:10, 
+          w:80
+        },
+        offset: {
+          x:0, 
+          y:10
+        },
+        varieties: 1,
+        solid: 1,
+        portal: 0,
+        loot: [
+                  ],
+        actions: [],
+        default_state: 'DEFAULT',        states: [],
+
+          interactions: {
+                                  },
+    },
+          HALF_WALL_OUTLET_1_COPY: {
+        name: 'Interior Half Wall with Outlet (Copy)',
+        slug: 'HALF_WALL_OUTLET_1_COPY', 
         type: 'HALf_WALL',
         bounding: {
           h:2, 
@@ -7901,26 +8118,28 @@ const OBJECTS = {
         loot: [
                   ],
         actions: [ {
-            name: 'TURN ON', stateTrigger: 'TURNING_ON', validStates: ['OFF']
+            name: 'TURN ON WATER', stateTrigger: 'TURNING_WATER_ON', validStates: ['WATER_OFF']
           }, {
-            name: 'TURN OFF', stateTrigger: 'TURNING_OFF', validStates: ['ON']
+            name: 'TURN OFF WATER', stateTrigger: 'TURNING_WATER_OFF', validStates: ['WATER_ON']
           }],
-        default_state: 'OFF',        states: [            {
-              name: 'OFF',
+        default_state: 'WATER_OFF',        states: [            {
+              name: 'WATER_OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: ['KITCHEN_SINK-1',]
               },               {
-              name: 'TURNING_ON',
-              transition: 'ON',
+              name: 'TURNING_WATER_ON',
+              transition: 'WATER_ON',
               frames: ['KITCHEN_SINK-1', 'KITCHEN_SINK-2', 'KITCHEN_SINK-3', 'KITCHEN_SINK-4', ]
               },            {
-              name: 'ON',
+              name: 'WATER_ON',
               transition: 'false',
+              repeat_count: -1,
               frames: ['KITCHEN_SINK-2','KITCHEN_SINK-3','KITCHEN_SINK-4',]
               },               {
-              name: 'TURNING_OFF',
-              transition: 'OFF',
-              frames: ['KITCHEN_SINK-3', 'KITCHEN_SINK-2', 'KITCHEN_SINK-1', ]
+              name: 'TURNING_WATER_OFF',
+              transition: 'WATER_OFF',
+              frames: ['KITCHEN_SINK-4', 'KITCHEN_SINK-3', 'KITCHEN_SINK-2', 'KITCHEN_SINK-1', ]
               },],
 
           interactions: {
@@ -8230,6 +8449,7 @@ const OBJECTS = {
               frames: ['MAILBOX_SHINY-5',]},            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['MAILBOX_SHINY-1',]
               },               {
               name: 'OPENING',
@@ -8238,6 +8458,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['MAILBOX_SHINY-5',]
               },               {
               name: 'CLOSING',
@@ -8301,6 +8522,7 @@ const OBJECTS = {
               frames: ['MAILBOX_SLEEK-5',]},            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['MAILBOX_SLEEK-1',]
               },               {
               name: 'OPENING',
@@ -8309,6 +8531,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['MAILBOX_SLEEK-5',]
               },               {
               name: 'CLOSING',
@@ -8372,6 +8595,7 @@ const OBJECTS = {
               frames: ['MAILBOX_WEATHERED-5',]},            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['MAILBOX_WEATHERED-1',]
               },               {
               name: 'OPENING',
@@ -8380,6 +8604,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['MAILBOX_WEATHERED-5',]
               },               {
               name: 'CLOSING',
@@ -8439,22 +8664,27 @@ const OBJECTS = {
         default_state: 'FACING_SOUTH',        states: [            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_EAST',
               transition: 'false',
+              repeat_count: 0,
               frames: ['DINER_CHAIR_MAROON-1',]
               }, {
               name: 'FACING_NORTH',
               transition: 'false',
+              repeat_count: 0,
               frames: ['DINER_CHAIR_MAROON-4',]
               }, {
               name: 'FACING_SOUTH',
               transition: 'false',
+              repeat_count: 0,
               frames: ['DINER_CHAIR_MAROON-2',]
               }, {
               name: 'FACING_WEST',
               transition: 'false',
+              repeat_count: 0,
               frames: ['DINER_CHAIR_MAROON-3',]
               },               {
               name: 'SITTING',
@@ -8547,6 +8777,7 @@ const OBJECTS = {
         default_state: 'FLIPPED_ONTO_BOTTOM',        states: [            {
               name: 'FLIPPED_ONTO_TOP',
               transition: 'false',
+              repeat_count: 0,
               frames: ['MILK_CRATE-2',]
               },               {
               name: 'FLIPPING_ONTO_BOTTOM',
@@ -8555,6 +8786,7 @@ const OBJECTS = {
               },            {
               name: 'FLIPPED_ONTO_BOTTOM',
               transition: 'false',
+              repeat_count: 0,
               frames: ['MILK_CRATE-1',]
               },               {
               name: 'FLIPPING_ONTO_TOP',
@@ -8608,6 +8840,7 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['OBJ_FLYER_MISSING-8',]
               },               {
               name: 'READING',
@@ -9084,7 +9317,7 @@ const OBJECTS = {
           x:0, 
           y:1
         },
-        depth: 0,
+        depth: -2,
         sprite: {
           h:32, 
           w:16,
@@ -9092,7 +9325,7 @@ const OBJECTS = {
           y:0
         },
         size: {
-          h:17, 
+          h:18, 
           w:16
         },
         offset: {
@@ -9116,6 +9349,7 @@ const OBJECTS = {
         default_state: 'OFF',        states: [            {
               name: 'OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: ['OVEN_1-1',]
               },               {
               name: 'TURNING_ON',
@@ -9124,6 +9358,7 @@ const OBJECTS = {
               },            {
               name: 'ON',
               transition: 'false',
+              repeat_count: 0,
               frames: ['OVEN_1-5',]
               },               {
               name: 'TURNING_OFF',
@@ -9132,6 +9367,7 @@ const OBJECTS = {
               },            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['OVEN_1-1',]
               },               {
               name: 'OPENING',
@@ -9140,6 +9376,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['OVEN_1-4',]
               },               {
               name: 'CLOSING',
@@ -9194,6 +9431,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'OPENING',
@@ -9202,6 +9440,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'CLOSING',
@@ -9261,6 +9500,7 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'OPENING',
@@ -9269,6 +9509,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'CLOSING',
@@ -9328,6 +9569,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'OPENING',
@@ -9336,6 +9578,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'CLOSING',
@@ -9395,6 +9638,7 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'OPENING',
@@ -9403,6 +9647,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'CLOSING',
@@ -9708,6 +9953,7 @@ const OBJECTS = {
               frames: ['PAYPHONE-4',]},            {
               name: 'RINGING',
               transition: 'DEFAULT',
+              repeat_count: 0,
               frames: ['PAYPHONE-1','PAYPHONE-2',]
               },               {
               name: 'ANSWERING',
@@ -9716,10 +9962,12 @@ const OBJECTS = {
               },              {
               name: 'CALLING',
               transition: 'false',
+              repeat_count: 0,
               frames: ['PAYPHONE-4',]
               },  {
               name: 'ON_PHONE',
               transition: 'false',
+              repeat_count: 0,
               frames: ['PAYPHONE-4',]
               },               {
               name: 'HANGING_UP',
@@ -9728,6 +9976,7 @@ const OBJECTS = {
               },            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['PAYPHONE-1',]
               },                                                                                                ],
 
@@ -9856,6 +10105,7 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['OBJ_FLYER_PINK-8',]
               },               {
               name: 'READING',
@@ -10044,22 +10294,27 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_EAST',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_NORTH',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_SOUTH',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_WEST',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'SITTING',
@@ -10116,22 +10371,27 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_EAST',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_NORTH',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_SOUTH',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_WEST',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'SITTING',
@@ -10638,6 +10898,7 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'MAILING',
@@ -10716,6 +10977,7 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'MAILING',
@@ -10916,6 +11178,7 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['CURTAIN_PSYCHIC-5',]
               },               {
               name: 'OPENING',
@@ -10924,6 +11187,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['CURTAIN_PSYCHIC-1',]
               },               {
               name: 'CLOSING',
@@ -11026,6 +11290,7 @@ const OBJECTS = {
               frames: ['TRASH_CAN_PEBBLED-3',]},            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TRASH_CAN_PEBBLED-1',]
               },               {
               name: 'RUMMAGING',
@@ -11434,22 +11699,27 @@ const OBJECTS = {
         default_state: 'FACING_WEST',        states: [            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_EAST',
               transition: 'false',
+              repeat_count: 0,
               frames: ['DINER_CHAIR_RED-1',]
               }, {
               name: 'FACING_NORTH',
               transition: 'false',
+              repeat_count: 0,
               frames: ['DINER_CHAIR_RED-4',]
               }, {
               name: 'FACING_SOUTH',
               transition: 'false',
+              repeat_count: 0,
               frames: ['DINER_CHAIR_RED-2',]
               }, {
               name: 'FACING_WEST',
               transition: 'false',
+              repeat_count: 0,
               frames: ['DINER_CHAIR_RED-3',]
               },               {
               name: 'SITTING',
@@ -11818,22 +12088,27 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_EAST',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_NORTH',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_SOUTH',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_WEST',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'SITTING',
@@ -12048,22 +12323,27 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_EAST',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_NORTH',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_SOUTH',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_WEST',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'SITTING',
@@ -13886,22 +14166,27 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_EAST',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_NORTH',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_SOUTH',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               }, {
               name: 'FACING_WEST',
               transition: 'false',
+              repeat_count: 0,
               frames: []
               },               {
               name: 'SITTING',
@@ -14050,6 +14335,7 @@ const OBJECTS = {
               frames: ['TOASTER-12','TOASTER-12','TOASTER-12','TOASTER-12','TOASTER-12',]},            {
               name: 'OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TOASTER-1',]
               },               {
               name: 'TURNING_ON',
@@ -14058,6 +14344,7 @@ const OBJECTS = {
               },            {
               name: 'ON',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TOASTER-5',]
               },               {
               name: 'TURNING_OFF',
@@ -14070,14 +14357,17 @@ const OBJECTS = {
               },            {
               name: 'EJECTING_TOAST',
               transition: 'TOASTED',
+              repeat_count: 0,
               frames: ['TOASTER-5','TOASTER-6','TOASTER-7','TOASTER-8','TOASTER-9','TOASTER-10',]
               },  {
               name: 'TOASTED',
               transition: 'TOASTED_DARK',
+              repeat_count: 0,
               frames: ['TOASTER-10','TOASTER-10','TOASTER-10','TOASTER-10','TOASTER-10','TOASTER-10','TOASTER-10','TOASTER-10','TOASTER-10','TOASTER-10','TOASTER-10','TOASTER-10','TOASTER-10','TOASTER-10','TOASTER-10',]
               }, {
               name: 'TOASTED_DARK',
               transition: 'TOAST_BURNING',
+              repeat_count: 0,
               frames: ['TOASTER-11','TOASTER-11','TOASTER-11','TOASTER-11','TOASTER-11','TOASTER-11','TOASTER-11','TOASTER-11','TOASTER-11','TOASTER-11',]
               },               {
               name: 'RETRIEVING_TOAST',
@@ -14540,6 +14830,7 @@ const OBJECTS = {
               frames: ['TRASH_DRUM-6',]},            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['TRASH_DRUM-5',]
               },               {
               name: 'RUMMAGING',
@@ -14592,7 +14883,7 @@ const OBJECTS = {
           x:0, 
           y:0
         },
-        depth: 0,
+        depth: -2,
         sprite: {
           h:16, 
           w:16,
@@ -14622,6 +14913,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['UNDERCOUNTER_CABINET_S_DARK_WOOD-1',]
               },               {
               name: 'OPENING',
@@ -14630,6 +14922,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['UNDERCOUNTER_CABINET_S_DARK_WOOD-4',]
               },               {
               name: 'CLOSING',
@@ -14659,7 +14952,7 @@ const OBJECTS = {
           x:0, 
           y:0
         },
-        depth: 0,
+        depth: -2,
         sprite: {
           h:16, 
           w:16,
@@ -14689,6 +14982,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['UNDERCOUNTER_CABINET_S_LIGHT_WOOD-1',]
               },               {
               name: 'OPENING',
@@ -14697,6 +14991,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['UNDERCOUNTER_CABINET_S_LIGHT_WOOD-4',]
               },               {
               name: 'CLOSING',
@@ -14726,7 +15021,7 @@ const OBJECTS = {
           x:0, 
           y:0
         },
-        depth: 0,
+        depth: -2,
         sprite: {
           h:16, 
           w:16,
@@ -14756,6 +15051,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['UNDERCOUNTER_CABINET_S_PEELING_WOOD-1',]
               },               {
               name: 'OPENING',
@@ -14764,6 +15060,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['UNDERCOUNTER_CABINET_S_PEELING_WOOD-4',]
               },               {
               name: 'CLOSING',
@@ -14793,7 +15090,7 @@ const OBJECTS = {
           x:0, 
           y:0
         },
-        depth: 0,
+        depth: -2,
         sprite: {
           h:16, 
           w:16,
@@ -14823,6 +15120,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['UNDERCOUNTER_CABINET_S_YELLOW-1',]
               },               {
               name: 'OPENING',
@@ -14831,6 +15129,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['UNDERCOUNTER_CABINET_S_YELLOW-4',]
               },               {
               name: 'CLOSING',
@@ -14890,6 +15189,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['UNDERCOUNTER_CABINET_W_DARK_WOOD-4',]
               },               {
               name: 'OPENING',
@@ -14898,6 +15198,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['UNDERCOUNTER_CABINET_W_DARK_WOOD-1',]
               },               {
               name: 'CLOSING',
@@ -14957,6 +15258,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['UNDERCOUNTER_CABINET_W_LIGHT_WOOD-4',]
               },               {
               name: 'OPENING',
@@ -14965,6 +15267,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['UNDERCOUNTER_CABINET_W_LIGHT_WOOD-1',]
               },               {
               name: 'CLOSING',
@@ -15024,6 +15327,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['UNDERCOUNTER_CABINET_W_PEELING_WOOD-4',]
               },               {
               name: 'OPENING',
@@ -15032,6 +15336,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['UNDERCOUNTER_CABINET_W_PEELING_WOOD-1',]
               },               {
               name: 'CLOSING',
@@ -15091,6 +15396,7 @@ const OBJECTS = {
         default_state: 'CLOSED',        states: [            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['UNDERCOUNTER_CABINET_W_YELLOW-4',]
               },               {
               name: 'OPENING',
@@ -15099,6 +15405,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['UNDERCOUNTER_CABINET_W_YELLOW-1',]
               },               {
               name: 'CLOSING',
@@ -16778,6 +17085,7 @@ const OBJECTS = {
               frames: []},            {
               name: 'CLOSED',
               transition: 'false',
+              repeat_count: 0,
               frames: ['WOOD_SIDE_TABLE-1',]
               },               {
               name: 'OPENING',
@@ -16786,6 +17094,7 @@ const OBJECTS = {
               },            {
               name: 'OPEN',
               transition: 'false',
+              repeat_count: 0,
               frames: ['WOOD_SIDE_TABLE-2',]
               },               {
               name: 'CLOSING',
@@ -16883,6 +17192,7 @@ const OBJECTS = {
         default_state: 'DEFAULT',        states: [            {
               name: 'DEFAULT',
               transition: 'false',
+              repeat_count: 0,
               frames: ['OBJ_FLYER_YELLOW-8',]
               },               {
               name: 'READING',
@@ -16979,6 +17289,7 @@ const OBJECTS = {
         default_state: 'ON',        states: [            {
               name: 'OFF',
               transition: 'false',
+              repeat_count: 0,
               frames: ['LAMP_YELLOW_TABLE-5',]
               },               {
               name: 'TURNING_ON',
@@ -16987,6 +17298,7 @@ const OBJECTS = {
               },            {
               name: 'ON',
               transition: 'false',
+              repeat_count: 0,
               frames: ['LAMP_YELLOW_TABLE-4',]
               },               {
               name: 'TURNING_OFF',

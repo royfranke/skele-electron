@@ -2664,14 +2664,16 @@ schedule: {
 },
 sells: [
             "PIZZA_BOX_CLEAN", 
-                                "PIZZA_BOX_USED"
-        ],
+                                "PIZZA_BOX_USED", 
+                "SODA_F_CANE_SODA", 
+                        ],
 serves: [
-                                    ],
+                                                            ],
 delivers: [
                     "PIZZA_BOX_GREASY", 
                 "PIZZA_BOX_USED", 
-                ],
+                                        "SODA_F_CANE_SODA_CLOSED"
+        ],
                                                 
             },
                                                                         
@@ -3049,7 +3051,7 @@ sells: [
                 street: "Belly Button Street",
             },
             structure: {
-                type: "BUNGALOW",
+                type: "FENCED-EMPTY-LOT",
                 zoning: "RESIDENTIAL",
             },
             listing: {
@@ -3189,10 +3191,15 @@ listingName: "Graves, Marcy",                front_room: 6,
             listing: {
                                 slug: "IRIS",
 name: "Iris’s House",
-listingName: "Bone-Apart, Iris",                                
+listingName: "Bone-Apart, Iris",                front_room: 21,                
             },
                                                 
-                                    
+                                                
+                        portal: {
+                room_id: 21,
+                x: 2,
+                y: 11
+            }
                     },
                 {
             lines: {
@@ -3255,6 +3262,36 @@ schedule: {
     sunday: {
         closed: "TRUE",    }
 },
+services: [
+        {
+        slug: "REDEEM_CAN",
+        name: "Redeem Can",
+        requirements: 
+        {
+            req_group_name: 'Redeem Can',
+req_pocket_action: '',
+req_world_action: '',
+req_state: '',
+req_result_item: '',
+req_result_data_key: '',
+req_result_data_set: '',
+req_result_data_modify: '',
+req_result_texture: '',
+req_result_fx: '',
+req_result_ground: '',
+requires: [
+  {
+    slot_type: 'IN_HAND_OR_BAG',
+    type: 'ITEM_KIND',
+    result: 'SOLD',
+    ITEM_KIND: 'EMPTY_CAN'
+    }
+]
+          },
+        
+    }    
+        
+    ],
 sells: [
             "SODA_RED", 
                 "SODA_BLUE", 
@@ -4040,10 +4077,13 @@ schedule: {
 sells: [
             "TOOTHBRUSH_RED", 
                 "TOOTHPASTE", 
-                "TOOTHBRUSH_BLUE"
+                "TOOTHBRUSH_BLUE", 
+                "INHALER", 
+                "BANDAID", 
+                "TOILET_PAPER"
         ],
 delivers: [
-                            ],
+                                                    ],
                                                 
             },
                                                                         
